@@ -1,0 +1,272 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+  <meta charset="UTF-8">  
+  <title>Home – Happy Pet Adoption Center</title>  
+
+  <!-- Google Fonts -->  
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@700&display=swap" rel="stylesheet">  
+
+  <!-- Font Awesome Icons -->  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">  
+
+  <style>  
+  .icon-white {  
+    color: white;  
+    margin-bottom: 15px;  
+  }  
+
+   * {  
+      box-sizing: border-box;  
+      margin: 0;  
+      padding: 0;  
+    }   
+    header {  
+      display: flex;  
+      justify-content: space-between;  
+      align-items: center;  
+      padding: 20px 40px;  
+      margin-top: 60px;  
+      gap: 20px;  
+    }  
+
+    body {  
+      font-family: 'Segoe UI', sans-serif;  
+      background: url('images/4.jpeg') no-repeat center center fixed;  
+      background-size: cover;  
+      color: white;  
+      position: relative;  
+      min-height: 100vh;  
+    }  
+
+    /* Overlay to darken background for text readability */  
+    body::before {  
+      content: "";  
+      position: fixed;  
+      top: 0; left: 0;  
+      width: 100%; height: 100%;  
+      background-color: rgba(12, 12, 12, 0.503);  
+      z-index: -1;   
+    }  
+
+.top-banner {  
+  background-color: #0c0c0c;  
+  color: #ff0000;  
+  text-align: center;  
+  padding: 15px;  
+  font-size: 18px;  
+  font-weight: bold;  
+  animation: pulseBanner 2s infinite ease-in-out;  
+  box-shadow: 0 2px 10px rgba(230, 0, 0, 0.4);  
+  position: fixed;  
+  top: 0;  
+  left: 0;  
+  width: 100%;  
+  z-index: 1000;  
+}  
+
+@keyframes pulseText {  
+  0% { transform: scale(1); color: #ff0000; }  
+  50% { transform: scale(1.1); color: #ff4d4d; }  
+  100% { transform: scale(1); color: #ff0000; }  
+}  
+@keyframes pulseBanner {  
+  0% { transform: scale(1); background-color: #0c0c0c; color: #ff0000; }  
+  50% { transform: scale(1.05); background-color: #1a1a1a; color: #ff4d4d; }  
+  100% { transform: scale(1); background-color: #0c0c0c; color: #ff0000; }  
+}  
+
+    nav {  
+      display: flex;  
+      gap: 20px;  
+    }  
+
+    nav a {  
+      background-color: rgba(255, 255, 255, 0.2);  
+      color: #060404;  
+      text-decoration: none;  
+      padding: 10px 20px;  
+      border-radius: 25px;  
+      font-weight: bold;  
+      transition: background 0.3s ease;  
+    }  
+
+    nav a:hover {  
+      background-color: rgba(7, 1, 1, 0.56);  
+      color: white;  
+    }  
+
+    .search-bar input {  
+      padding: 8px 15px;  
+      border-radius: 20px;  
+      border: none;  
+      outline: none;  
+    }  
+
+    /* Cart Emoji Styling */  
+    .cart-icon {  
+      font-size: 28px;  
+      text-decoration: none;  
+      margin-left: 10px;  
+      transition: transform 0.2s ease;  
+      color: white;  
+    }  
+    .cart-icon:hover {  
+      transform: scale(1.2);  
+      color: #ff4d4d;  
+    }  
+
+    /* Hero Section Title */  
+    .main-title {  
+      text-align: center;  
+      margin-top: 80px;  
+      font-size: 48px;  
+      font-family: 'Ubuntu', sans-serif;  
+      color: #fff;  
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.8);  
+      animation: bounceIn 2s ease;  
+    }  
+
+    @keyframes bounceIn {  
+      0% { transform: scale(0.9) translateY(-30px); opacity: 0; }  
+      50% { transform: scale(1.05) translateY(10px); opacity: 0.9; }  
+      100% { transform: scale(1) translateY(0); opacity: 1; }  
+    }  
+
+  /* Section Heading */  
+h1.section-heading {  
+  font-family: 'Ubuntu', sans-serif;  
+  font-size: 40px;  
+  font-weight: bold;  
+  color: white;  
+  text-align: center;  
+  text-transform: uppercase;  
+  letter-spacing: 2px;  
+  margin: 50px 0 20px;  
+  position: relative;  
+  text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);  
+  text-decoration: underline;  
+}  
+
+    /* Features Section */  
+    .features {  
+      background-color: rgba(255, 255, 255, 0.1);  
+      padding: 60px 20px;  
+      text-align: center;  
+      color: white;  
+      backdrop-filter: blur(4px);  
+      border-radius: 12px;  
+      margin: 40px 20px;  
+    }  
+
+    .feature-cards {  
+      display: flex;  
+      justify-content: center;  
+      flex-wrap: wrap;  
+      gap: 30px;  
+      margin-top: 30px;  
+    }  
+
+    .feature-card {  
+      background-color: rgba(255, 255, 255, 0.15);  
+      padding: 20px;  
+      border-radius: 10px;  
+      width: 250px;  
+      color: white;  
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);  
+      transition: transform 0.3s ease;  
+    }  
+
+    .feature-card:hover {  
+      transform: translateY(-5px);  
+    }  
+
+    .feature-card i {  
+      margin-bottom: 15px;  
+    }  
+
+    /* Footer */  
+    footer {  
+      background-color: #070101;  
+      color: white;  
+      text-align: center;  
+      padding: 20px;  
+      margin-top: 40px;  
+    }  
+
+    @media (max-width: 768px) {  
+      nav {  
+        flex-direction: column;  
+        align-items: flex-start;  
+      }  
+
+      .search-bar {  
+        margin-top: 10px;  
+      }  
+
+      .main-title {  
+        font-size: 36px;  
+        margin-top: 60px;  
+      }  
+    }  
+  </style>  
+</head>  
+<body>  
+  <!-- Header with Nav, Search and Cart -->  
+<header>  
+  <nav>  
+    <a href="home.html">Home</a>  
+    <a href="availablepets.html">Available Pets</a>  
+    <a href="about us .html">About Us</a>  
+    <a href="contactus.html">Contact</a>  
+  </nav>  
+
+  <div style="display: flex; align-items: center; gap: 15px;">  
+    <div class="search-bar">  
+      <input type="text" placeholder="Search pets...">  
+    </div>  
+
+    <!-- Clickable Cart Emoji -->  
+    <a href="cart.html" class="cart-icon" title="View Cart"><i class="fas fa-shopping-cart"></i></a>  
+  </div>  
+</header>  
+
+ <!-- Animated Sale Banner -->  
+<div class="top-banner">  
+  🎉 Limited Time: 50% OFF on Adoption Fees – Adopt Today! 🐾  
+</div>  
+
+  <!-- Hero Title -->  
+  <div class="main-title">  
+    Welcome to Happy Pet Adoption Center  
+   
+  </div>  
+
+<!-- Features Section -->  
+<section class="features">  
+  <h1 class="section-heading">Why Adopt With Us?</h1>  
+  <div class="feature-cards">  
+    <div class="feature-card">  
+      <i class="fas fa-heart fa-3x icon-white"></i>  
+      <h3>Compassionate Care</h3>  
+      <p>All pets are loved and cared for by our dedicated team.</p>  
+    </div>  
+    <div class="feature-card">  
+      <i class="fas fa-shield-alt fa-3x icon-white"></i>  
+      <h3>Safe & Secure</h3>  
+      <p>We ensure each adoption is a perfect match, safely.</p>  
+    </div>  
+    <div class="feature-card">  
+      <i class="fas fa-headset fa-3x icon-white"></i>  
+      <h3>Ongoing Support</h3>  
+      <p>We provide post-adoption guidance and advice anytime.</p>  
+    </div>  
+  </div>  
+</section>  
+
+  <footer>  
+    &copy; 2025 Happy Pet Adoption Center. All rights reserved.  
+  </footer>  
+
+</body>  
+</html>

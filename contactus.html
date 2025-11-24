@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact – Happy Pet Adoption Center</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fffdfd;
+      color: #333;
+      display: flex; /* Flex container for full page */
+    }
+
+
+    /* Back Arrow Link */
+    .back-arrow {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background-color: #ffffff;
+      border: 2px solid #6D8D93;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      transition: all 0.3s ease;
+    }
+
+    .back-arrow svg {
+      width: 20px;
+      height: 20px;
+      fill: #6D8D93;
+    }
+
+    .back-arrow:hover {
+      background-color: #6D8D93;
+    }
+
+    .back-arrow:hover svg {
+      fill: white;
+    }
+
+   header {
+  background-color: #6D8D93;
+  color: white;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+  border-top-right-radius: 100px;
+  border-bottom-right-radius: 100px;
+}
+
+
+    header h1 {
+      font-family: 'sans-serif', cursive;
+      font-size: 50px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+      transform: scale(1.05);
+    }
+
+    .content {
+      flex: 1; /* Takes the remaining space */
+      padding: 40px;
+    }
+
+    form {
+      max-width: 500px;
+      margin: 50px auto;
+      background-color: #f9f9f9;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+    }
+
+    form input[type="text"],
+    form input[type="email"],
+    form textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      background-color: #fff;
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    form input[type="submit"] {
+      background-color: #c0d564;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    form input[type="submit"]:hover {
+      background-color: #c0d564;
+    }
+
+    footer {
+      background-color: #070707;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Arrow -->
+  <a href="home.html" class="back-arrow" title="Go to Home">
+    <!-- SVG Arrow Left Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+    </svg>
+  </a>
+
+  <header>
+    <h1>Contact Us</h1>
+  </header>
+
+  <div class="content">
+    <form>
+      <label>Your Name</label>
+      <input type="text" placeholder="Enter name" required>
+
+      <label>Email</label>
+      <input type="email" placeholder="Enter email" required>
+
+      <label>Message</label>
+      <textarea placeholder="Type your message..." required></textarea>
+
+      <input type="submit" value="Send Message">
+    </form>
+
+
+     
+  </div>
+
+</body>
+</html

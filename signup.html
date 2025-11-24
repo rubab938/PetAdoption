@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+
+<div class="auth-box">
+    <h2>Sign Up</h2>
+    <form id="signupForm">
+        <input type="text" id="name" placeholder="Full Name" required><br>
+        <input type="email" id="email" placeholder="Email" required><br>
+        <input type="password" id="password" placeholder="Password" required><br>
+        <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+</div>
+
+<script src="js/auth.js">
+// SINGLETON PATTERN
+// ---------------------------
+const AuthManager = (function () {
+    let instance;  // only one instance allowed
+
+    function createInstance() {
+        return {
+            user: JSON.parse(localStorage.getItem("user")) || null,
+
+            signup(name, email, password) {
+                const newUser = { name, email, password };
+                localStorage.setItem("user", JSON.stringify(newUser));
+                alert("Signup successful! Now login.");
+                window.location.href = "login.html";
+            },
+
+            login(email, password) {
+                const user = JSON.parse(localStorage.getItem("user"));
+                if (!user) {
+                    alert("No account found. Signup first.");
+                    return false;
+                }
+
+                if (email === user.email && password === user.password) {
+                    localStorage.setItem("loggedIn", "true");
+                    alert("Login Successful!");
+                    window.location.href = "index.html";
+                    return true;
+                }
+
+                alert("Invalid Credentials!");
+                return false;
+            },
+
+            isLoggedIn() {
+                return localStorage.getItem("loggedIn") === "true";
+            },
+
+            logout() {
+                localStorage.removeItem("loggedIn");
+                alert("Logged Out");
+                window.location.href = "login.html";
+            }
+        };
+    }
+
+    return {
+        getInstance: function () {
+            if (!instance) instance = createInstance();
+            return instance;
+        }
+    };
+
+})();
+
+// ---------------------------
+// AUTH CONTROLLER (simple)
+// ---------------------------
+document.addEventListener("DOMContentLoaded", () => {
+    const auth = AuthManager.getInstance();
+
+    const loginForm = document.getElementById("loginForm");
+    if (loginForm) {
+        loginForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            auth.login(
+                document.getElementById("email").value,
+                document.getElementById("password").value
+            );
+        });
+    }
+
+    const signupForm = document.getElementById("signupForm");
+    if (signupForm) {
+        signupForm.addEventListener("submit", function (e) {
+            e.preventDefault();
+            auth.signup(
+                document.getElementById("name").value,
+                document.getElementById("email").value,
+                document.getElementById("password").value
+            );
+        });
+    }
+});
+</script>
+<script src="js/petstore.js">
+// FACADE PATTERN
+const PetStoreFacade = {
+    
+    // Add a pet to cart
+    addToCart(pet) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        cart.push(pet);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        alert(`${pet.name} added to cart!`);
+    },
+
+    // Remove pet by ID
+    removeFromCart(petId) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const updatedCart = cart.filter(p => p.id !== petId);
+        localStorage.setItem("cart", JSON.stringify(updatedCart));
+        alert("Item removed!");
+    },
+
+    // Get all cart items
+    getCartItems() {
+        return JSON.parse(localStorage.getItem("cart")) || [];
+    },
+
+    // Clear cart
+    clearCart() {
+        localStorage.removeItem("cart");
+        alert("Cart Cleared");
+    }
+};
+</script>
+</body>
+</html>

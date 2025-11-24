@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>About Us – Happy Pet Adoption Center</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fffdfd;
+      color: #333;
+      display: flex;
+      min-height: 100vh;
+    }
+
+     /* Back Arrow Link */
+    .back-arrow {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      background-color: #ffffff;
+      border: 2px solid #6D8D93;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+      z-index: 999;
+      transition: all 0.3s ease;
+    }
+
+    .back-arrow svg {
+      width: 20px;
+      height: 20px;
+      fill: #6D8D93;
+    }
+
+    .back-arrow:hover {
+      background-color: #6D8D93;
+    }
+
+    .back-arrow:hover svg {
+      fill: white;
+    }
+
+   header {
+  background-color: #6D8D93;
+  color: white;
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  text-align: center;
+  box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+  border-top-right-radius: 100px;
+  border-bottom-right-radius: 100px;
+}
+
+
+    header h1 {
+      font-family: 'sans-serif', cursive;
+      font-size: 50px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+      text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.5);
+      transform: scale(1.05);
+    }
+
+ 
+
+    header p {
+      font-size: 16px;
+      margin-top: 10px;
+      color: #f0f0f0;
+      animation: fadeIn 3s infinite alternate ease-in-out;
+    }
+
+    @keyframes slideText {
+      0% { transform: scale(1.05) translateY(0); }
+      100% { transform: scale(1.05) translateY(10px); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0.8; }
+      100% { opacity: 1; }
+    }
+
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav {
+      background-color: #333;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 20px;
+      font-size: 16px;
+      transition: color 0.3s ease;
+  } 
+        nav a:hover {
+      color: #f76c6c;
+    }
+
+    .about-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .about-card {
+      background-color: #f9f9f9;
+      border-radius: 12px;
+      width: 280px;
+      padding: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+    }
+
+    .about-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .about-card h3 {
+      font-size: 20px;
+      margin: 10px 0;
+    }
+
+    .about-card p {
+      font-size: 14px;
+      color: #555;
+    }
+
+    footer {
+      background-color: #070707;
+      color: white;
+      text-align: center;
+      padding: 10px;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Arrow -->
+  <a href="home.html" class="back-arrow" title="Go to Home">
+    <!-- SVG Arrow Left Icon -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+      <path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+    </svg>
+  </a>
+
+  <!-- Animated Header -->
+  <header>
+    <h1>About Us</h1>
+    <p>Meet the team and our mission!</p>
+  </header>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Navigation Bar
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="availablepets.html">Available Pets</a>
+      <a href="about us .html">About Us</a>
+      <a href="contactus.html">Contact</a>
+    </nav> -->
+
+
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    <br>
+    
+    <!-- About Cards Section -->
+    <div class="about-cards">
+      <div class="about-card">
+        <img src="images/1.jpg" alt="Rescue and Care">
+        <h3>Rescue & Care</h3>
+        <p>We rescue stray and abandoned animals, providing shelter and medical care before finding them homes.</p>
+      </div>
+
+      <div class="about-card">
+        <img src="images/5.jpg" alt="Adoption Planning">
+        <h3>Adoption Planning</h3>
+        <p>We guide families in finding the right pet based on lifestyle, ensuring long-term happiness and compatibility.</p>
+      </div>
+
+      <div class="about-card">
+        <img src="images/6.jpg" alt="Post-Adoption Support">
+        <h3>Post-Adoption Support</h3>
+        <p>We stay connected with families, offering advice and care tips to ensure pets settle into their new homes smoothly.</p>
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
